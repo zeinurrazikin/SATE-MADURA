@@ -1,0 +1,149 @@
+# Product Requirements Document (PRD) — Sate Madura Tegaldlimo
+
+| Metadata | Detail |
+| :--- | :--- |
+| **Nama Proyek** | Landing Page Sate Madura Tegaldlimo |
+| **Versi Dokumen** | 1.1 (Updated Technical Specs & Official WhatsApp) |
+| **Status** | Siap Eksekusi (Ready for Implementation) |
+| **Target Deployment** | Cloudflare Pages (Static Hosting, Zero Build Step) |
+| **Tech Stack** | HTML5, CSS3 (`variables.css` + `style.css`), Vanilla JavaScript, Google Fonts (`Plus Jakarta Sans`), Font Awesome 6 |
+| **Referensi Desain** | `DESIGN.md` & `variables.css` (Limón — Moody Brasserie under Candlelight) |
+
+---
+
+## 1. Ringkasan Produk & Tujuan (Overview & Goals)
+
+### 1.1 Latar Belakang
+Usaha kuliner **Sate Madura** yang berlokasi di **Tegaldlimo, Banyuwangi** membutuhkan landing page statis yang ringan, cepat diakses melalui perangkat seluler, dan memiliki tampilan visual berkelas. Website ini berfungsi sebagai katalog menu digital sekaligus pintu masuk utama untuk pemesanan harian maupun pesanan partai besar/acara melalui WhatsApp.
+
+### 1.2 Tujuan Utama (Goals)
+1. **Konversi Langsung ke WhatsApp:** Mengarahkan pengunjung langsung ke aplikasi WhatsApp nomor tujuan resmi **082232722066** (`https://wa.me/6282232722066`) dengan teks pesan otomatis sesuai tombol yang diklik.
+2. **Informasi Menu & Layanan Jelas:** Menampilkan menu utama (Sate Ayam, Sate Kambing, Gulai Kambing, serta beberapa minuman) dan menegaskan layanan *"Menerima Pesanan Apapun"* (harian, katering, hajatan, syukuran).
+3. **Kemudahan Akses Lokasi:** Memberikan informasi lokasi di Kecamatan Tegaldlimo, Kabupaten Banyuwangi beserta tautan langsung ke Google Maps.
+4. **Performa & Deployment Tanpa Hambatan:** Dibangun dengan HTML, CSS, dan JavaScript murni tanpa *build step* agar dapat langsung di-deploy gratis ke Cloudflare Pages.
+
+### 1.3 Bukan Tujuan (Non-Goals)
+* Tidak ada sistem keranjang belanja (*shopping cart*) atau kalkulasi total harga otomatis di website.
+* Tidak mencantumkan harga kaku pada halaman utama agar pemilik usaha bebas bernegosiasi harga menyesuaikan jumlah porsi atau kebutuhan acara.
+* Tidak ada sistem pembayaran *online* (*payment gateway*), database, maupun halaman admin/backend.
+
+---
+
+## 2. Target Pengguna (Target Audience)
+
+1. **Pelanggan Harian Lokal:** Warga sekitar Tegaldlimo dan Banyuwangi yang mencari makan siang/malam praktis dan ingin memesan lewat WhatsApp sebelum mengambil pesanan (*takeaway*) atau diantar.
+2. **Penyelenggara Acara / Katering:** Warga, panitia acara, atau instansi di area Banyuwangi yang membutuhkan jasa boga Sate Madura atau Gulai Kambing untuk hajatan, tasyakuran, rapat, atau acara keluarga.
+
+---
+
+## 3. Arsitektur Informasi & Struktur Halaman (Page Structure)
+
+Website terdiri dari satu halaman panjang (*single-page landing page*) dengan aliran kontras gelap-terang-gelap sesuai panduan `DESIGN.md`:
+
+### 3.1 Top Navigation Bar (`#1d0b0d` — Black Olive)
+* **Layout:** *Full-bleed* background `#1d0b0d`, tinggi ~`80px`, maksimal lebar konten `1200px` (`--page-max-width`).
+* **Grup Navigasi Kiri:** `MENU`, `PESANAN`, `LOKASI` (`16px`, uppercase, tracking `0.64px`, warna `#fcf9f0`).
+* **Wordmark Tengah:** `SATE MADURA` (`46px` pada desktop, font-weight `500`, uppercase, tracking `1.84px`, warna `#fcf9f0`).
+* **Grup Navigasi Kanan:** Tombol Ghost/Outlined `CHAT WA` (border `1px solid #ffffff`, radius `1px`, teks `#fcf9f0` uppercase). Pada layar mobile, navigasi disederhanakan agar tetap bersih tanpa *overflow*.
+
+### 3.2 Hero Section (`#1d0b0d` — Black Olive)
+* **Visual Latar:** Foto editorial sate bakar di atas bara arang dengan *overlay* gelap `#1d0b0d` (opacity 70–75%) tanpa kotak/plate di belakang teks.
+* **Display Headline:** `SATE MADURA` (`75px` desktop / responsif mobile dengan `clamp()`, warna `#f7ea48` Lemon Zest, line-height `1.00`, tracking `4.5px`).
+* **Sub-Headline:** `Tegaldlimo, Banyuwangi — Menerima Pesanan Apapun untuk Harian & Acara` (`20px`, sentence case, warna `#fcf9f0`, jarak `20px` di bawah headline).
+* **Primary CTA Button:** Tombol kotak tajam (`border-radius: 1px`) warna `#f7ea48` dengan teks `#1d0b0d` (`16px`, weight `600`, uppercase, tracking `0.64px`): **`PESAN SEKARANG VIA WHATSAPP`**.
+
+### 3.3 Section Menu Utama (`#fcf9f0` — Warm Cream)
+* **Section Heading:** `MENU PILIHAN` (`36px`, weight `500`, tracking `1.08px`, warna `#103b15` Forest Ink) disertai paragraf pengantar singkat (`19px`, warna `#103b15`).
+* **Grid Makanan Utama (3 Kolom Desktop, 1 Kolom Mobile, gap `30px`):**
+  Setiap kartu berupa foto makanan rasio persegi (`1:1`) *edge-to-edge* tanpa bingkai, tanpa `border-radius` (`0px`), dan tanpa *drop-shadow*. Di bawah foto (`gap 30px`) terdapat judul (`20px`, weight `500`, `#103b15`), deskripsi singkat (`19px`, `#103b15`), dan tautan aksi ghost `PESAN VIA WA` + ikon panah kanan Font Awesome (`14px`) dengan garis bawah saat *hover*.
+  1. **Sate Ayam:** Potongan daging ayam pilihan dibakar di atas bara arang, disajikan dengan bumbu kacang khas Madura yang gurih, kecap manis, dan irisan bawang merah segar.
+  2. **Sate Kambing:** Daging kambing muda empuk yang dibakar matang merata dengan aroma bakaran khas, lengkap dengan pilihan bumbu kecap pedas atau bumbu kacang.
+  3. **Gulai Kambing:** Olahan daging dan jeroan kambing dalam kuah santan rempah kuning yang kental, hangat, dan kaya cita rasa khas tradisional.
+* **Sub-Section Minuman (`#fcf9f0`):**
+  Dipisahkan garis tipis `1px solid #dbe2dc` (Sage Mist). Menampilkan daftar minuman pendamping dalam tata letak bersih 2 kolom:
+  * Es Teh / Teh Hangat
+  * Es Jeruk / Jeruk Hangat
+  * Air Mineral
+
+### 3.4 Section Layanan Pesanan (`#1d0b0d` — Black Olive)
+* **Tujuan:** Menegaskan proposisi nilai *"Menerima Pesanan Apapun"*.
+* **Konten:**
+  * Heading: `MENERIMA PESANAN APAPUN` (`36px`, `#fcf9f0`).
+  * Deskripsi (`19px`, `#fcf9f0`): Melayani pembelian porsi satuan/harian maupun pesanan dalam jumlah besar untuk kebutuhan hajatan, pernikahan, tasyakuran, arisan, rapat kantor, hingga acara komunitas di wilayah Tegaldlimo dan sekitarnya. Porsi dan jenis paket dapat disesuaikan dengan anggaran.
+  * Primary CTA Button (`#f7ea48` fill, `#1d0b0d` text): **`KONSULTASI PESANAN ACARA`**.
+
+### 3.5 Section Lokasi & Footer (`#1d0b0d` — Black Olive)
+* **Konten Lokasi:**
+  * Heading: `LOKASI KAMI` (`30px`, `#fcf9f0`).
+  * Alamat: **Kecamatan Tegaldlimo, Kabupaten Banyuwangi, Jawa Timur** (disertai catatan jam operasional harian dan informasi pemesanan lebih awal untuk partai besar).
+  * Tombol Ghost Outlined (`border: 1px solid #ffffff`, radius `1px`, teks `#fcf9f0`): **`BUKA DI GOOGLE MAPS`**.
+* **Footer:** Garis pembatas tipis, hak cipta `© 2026 Sate Madura Tegaldlimo, Banyuwangi`.
+* **Floating Utility Button:** Tombol bulat `40px × 40px` (`border-radius: 40px`), background `#103b15` (Forest Ink), ikon panah atas `#fcf9f0`, posisi tetap di pojok kanan bawah (`bottom: 24px; right: 24px`) tanpa bayangan (*zero shadow*).
+
+---
+
+## 4. Spesifikasi Fungsional WhatsApp Integration
+
+Seluruh interaksi pemesanan dikelola secara terpusat melalui file `script.js` menggunakan skema URL resmi `https://wa.me/6282232722066?text=<encoded_text>`.
+
+### 4.1 Konfigurasi Terpusat (`CONFIG`)
+`script.js` wajib menyediakan objek konfigurasi di bagian paling atas file:
+* `whatsappNumber`: `"6282232722066"` (Konversi format internasional dari `082232722066`).
+* `googleMapsUrl`: `"https://www.google.com/maps/search/?api=1&query=Tegaldlimo+Banyuwangi"` (Dapat diperbarui dengan tautan titik pin spesifik usaha).
+
+### 4.2 Matriks Pesan Otomatis (`wa.me`)
+
+| Pemicu Tombol (Trigger) | Tujuan URL & Template Teks Otomatis (Sebelum URL Encode) |
+| :--- | :--- |
+| **Hero / Navbar (`PESAN SEKARANG` / `CHAT WA`)** | `https://wa.me/6282232722066?text=...`<br>`Halo Sate Madura Tegaldlimo, saya ingin memesan menu. Boleh info ketersediaan hari ini?` |
+| **Kartu Menu — Sate Ayam (`PESAN VIA WA`)** | `https://wa.me/6282232722066?text=...`<br>`Halo Sate Madura Tegaldlimo, saya mau pesan *Sate Ayam*. Mohon infonya.` |
+| **Kartu Menu — Sate Kambing (`PESAN VIA WA`)** | `https://wa.me/6282232722066?text=...`<br>`Halo Sate Madura Tegaldlimo, saya mau pesan *Sate Kambing*. Mohon infonya.` |
+| **Kartu Menu — Gulai Kambing (`PESAN VIA WA`)** | `https://wa.me/6282232722066?text=...`<br>`Halo Sate Madura Tegaldlimo, saya mau pesan *Gulai Kambing*. Mohon infonya.` |
+| **Section Pesanan (`KONSULTASI PESANAN ACARA`)** | `https://wa.me/6282232722066?text=...`<br>`Halo Sate Madura Tegaldlimo, saya ingin tanya/konsultasi untuk *pesanan acara/partai besar*.` |
+
+---
+
+## 5. Spesifikasi Desain, Token CSS & Aset Eksternal
+
+### 5.1 Aturan Penggunaan Token (`variables.css`)
+Sistem warna, skala tipografi, spasi, dan radius sudut pada `variables.css` sudah mencukupi kebutuhan produksi dengan ketentuan implementasi berikut:
+1. **Gunakan `variables.css`, bukan `theme.css`:** File `theme.css` menggunakan direktif `@theme` khusus Tailwind v4 yang tidak berjalan langsung di browser tanpa kompilasi. Proyek ini wajib memuat `variables.css` secara langsung di `index.html` agar 100% statis dan siap di-deploy ke Cloudflare Pages.
+2. **Perbaikan Sintaks CSS (`variables.css` baris 56):** Token `--element-gap: 15-20px;` tidak valid secara sintaksis di CSS dan wajib diperbaiki menjadi nilai tunggal `--element-gap: 16px;`.
+3. **Substitusi Font `VenusCom`:** Karena font komersial `VenusCom` tidak tersedia di CDN publik, `index.html` wajib memuat Google Fonts **`Plus Jakarta Sans`** (weights: `300, 400, 500, 600, 700`) dan menempatkannya di urutan pertama pada variabel `--font-venuscom` di `variables.css`.
+
+### 5.2 Aset Eksternal di Luar Token
+1. **Nomor WhatsApp Tujuan:** Resmi menggunakan `082232722066` (`6282232722066`).
+2. **Aset Foto Makanan:** Menggunakan foto placeholder beresolusi tinggi untuk Hero (sate bakar), Sate Ayam (`1:1`), Sate Kambing (`1:1`), dan Gulai Kambing (`1:1`) dengan struktur folder/URL yang mudah diganti foto asli milik penjual.
+3. **Tautan Google Maps:** Menggunakan pencarian area `Tegaldlimo, Banyuwangi` sebagai default yang dapat diganti URL Google Maps titik warung spesifik kapan saja di `script.js`.
+
+### 5.3 Aturan Kontras & Bentuk (Strict Rules)
+* **Aturan Tombol Kuning:** Tombol berisi warna `#f7ea48` **hanya** ditempatkan di atas permukaan gelap `#1d0b0d`. Di atas permukaan terang `#fcf9f0`, aksi pemesanan wajib menggunakan tautan ghost teks `#103b15`.
+* **Sudut Tajam (Unsoftened Edge):** Semua kartu gambar menggunakan `border-radius: 0px`; semua tombol menggunakan `border-radius: 1px`. Satu-satunya elemen bulat (`border-radius: 40px`) adalah tombol *Back-to-Top*.
+* **Flat Elevation:** Dilarang menggunakan `box-shadow` atau gradien dekoratif pada tombol maupun kartu menu.
+
+---
+
+## 6. Spesifikasi Teknis & Struktur File
+
+### 6.1 Struktur Direktori
+```text
+/
+├── index.html      # Struktur semantik HTML5, integrasi Google Fonts & Font Awesome 6
+├── variables.css   # Token desain dari DESIGN.md (dengan perbaikan --element-gap & Plus Jakarta Sans)
+├── style.css       # Tata letak responsif, aturan gaya komponen sesuai DESIGN.md
+└── script.js       # Konfigurasi nomor WA (6282232722066), generator link wa.me, dan tombol Back-to-Top
+```
+
+### 6.2 Kesiapan Cloudflare Pages
+* Tidak memerlukan file konfigurasi build (`package.json` tidak diperlukan).
+* Dapat langsung di-deploy melalui fitur *Direct Upload* maupun integrasi repositori Git di Cloudflare Pages dengan *Build command* kosong dan *Output directory* `/`.
+
+---
+
+## 7. Kriteria Penerimaan (Acceptance Criteria)
+
+- [ ] File `variables.css` dimuat tanpa error sintaks (`--element-gap: 16px`) dan `Plus Jakarta Sans` terpasang sebagai font utama.
+- [ ] Seluruh tombol CTA dan link `PESAN VIA WA` membuka tab baru (`target="_blank" rel="noopener noreferrer"`) ke `https://wa.me/6282232722066` dengan teks pesan otomatis yang ter-encode dengan benar.
+- [ ] Seluruh aturan kontras warna (`#1d0b0d`, `#fcf9f0`, `#f7ea48`, `#103b15`) dan sudut (`0px`/`1px`/`40px`) sesuai spesifikasi `DESIGN.md`.
+- [ ] Tampilan responsif dan bebas *horizontal scroll* pada layar mobile (`360px`) maupun desktop (`1280px`).
+- [ ] Siap di-deploy langsung ke Cloudflare Pages tanpa error di *console* browser.
