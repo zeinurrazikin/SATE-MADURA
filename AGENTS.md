@@ -10,7 +10,9 @@ Cloudflare Pages (build command empty, output directory `/`).
 Do not invent a bundler, dev server, or `package.json`. Verify by opening `index.html` in a
 browser or serving the folder statically.
 
-Food photos live in `assets/img/` as webp with lowercase hyphenated names.
+Food photos live in `assets/img/` as webp with lowercase hyphenated names. Favicons come from
+`assets/img/logo.webp` (2048×2048): `favicon-32.png` and `apple-touch-icon.png` are cropped to the
+yellow mark. Regenerate both if the logo changes; `index.html` links only the PNGs.
 
 ## Source of truth
 
