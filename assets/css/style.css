@@ -168,7 +168,9 @@ button {
 .hero {
   position: relative;
   display: grid;
-  min-height: clamp(540px, 78vh, 720px);
+  /* Header in normal flow is 80px tall; hero fills the rest of the first screen. */
+  min-height: max(540px, calc(100vh - 80px));
+  min-height: max(540px, calc(100svh - 80px));
   overflow: hidden;
   isolation: isolate;
   background: var(--color-black-olive);
