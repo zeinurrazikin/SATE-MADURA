@@ -146,10 +146,10 @@ Square or near-square food photograph as the only visual element — no card chr
 
 No background, no border. VenusCom 16px weight 500 uppercase, letter-spacing 0.04em, in Forest Ink (#103b15) or Black Olive depending on section. A right-arrow glyph (Font Awesome 6 Free solid) sits inline at 14px. 4px gap between text and arrow. Underline appears on hover only.
 
-### Back-to-Top Circular Button
-**Role:** Floating utility control after scroll
+### Floating WhatsApp Circular Button
+**Role:** Floating order shortcut after scroll
 
-40px diameter circle, Forest Ink (#103b15) background, Warm Cream (#fcf9f0) upward chevron icon centered. Position: fixed bottom-right with ~24px inset. Zero shadow, zero border.
+48px diameter circle, Forest Ink (#103b15) background, Warm Cream (#fcf9f0) WhatsApp glyph centered. Position: fixed bottom-right with ~24px inset. Zero shadow, zero border.
 
 ### Featured Dish Banner (Poke/Featured Section)
 **Role:** Full-bleed editorial food section with oversized photography
@@ -171,7 +171,7 @@ VenusCom 19px weight 400 line-height 1.30 letter-spacing 0.57px. Color: Forest I
 ### Do
 - Use Lemon Zest (#f7ea48) as a filled button background only — never as a text color on a yellow background, and never diluted as a tint.
 - Set display headlines (46px and above) with 0.04–0.06em positive letter-spacing; collapse to 0.02–0.04em at body sizes 14–20px.
-- Keep corner radius at 1px (or 0px) for all buttons, cards, inputs, and badges — the system is intentionally unsoftened. Reserve 40px radius exclusively for the circular back-to-top button.
+- Keep corner radius at 1px (or 0px) for all buttons, cards, inputs, and badges — the system is intentionally unsoftened. Reserve 40px radius exclusively for the floating WhatsApp button.
 - Lay food photography full-bleed or as large edge-to-edge tiles — avoid thin framed images or small thumbnails.
 - Use Black Olive (#1d0b0d) as the default canvas for hero and dark sections; switch to Warm Cream (#fcf9f0) only for content-light breathing sections.
 - Pair the filled Lemon Zest CTA with a ghost Forest Ink 'ORDER NOW' inline link in the same flow — the system relies on that filled/ghost contrast to establish hierarchy without color overload.
@@ -217,7 +217,7 @@ Example Component Prompts
 1. Create a filled CTA button: background #f7ea48, text #1d0b0d, padding 12px 16px, border-radius 1px, font VenusCom 16px weight 600 uppercase letter-spacing 0.64px. No border, no shadow.
 2. Create a food card in a three-column grid: full-bleed square photograph with no border or radius, VenusCom 20px weight 500 heading in #103b15 30px below the image, 19px body copy in #103b15, then a ghost 'ORDER NOW' link with a 14px right-arrow icon at 15px gap. Grid gap 30px.
 3. Create a hero display headline: text in #f7ea48, font VenusCom 75px weight 400 line-height 1.00, letter-spacing 4.5px, overlaid directly on a dark olive (#1d0b0d) background with food photography, no background plate. A 20px sub-line in #fcf9f0 at 20px below.
-4. Create a back-to-top circular button: 40px diameter, background #103b15, centered upward chevron icon in #fcf9f0, fixed bottom-right with 24px inset. No shadow.
+4. Create a floating WhatsApp circular button: 48px diameter, background #103b15, centered WhatsApp glyph in #fcf9f0, fixed bottom-right with 24px inset. No shadow.
 5. Create a top navigation bar: full-bleed #1d0b0d background, centered 46px VenusCom wordmark in #fcf9f0, two groups of nav links in 16px uppercase letter-spacing 0.64px flanking the logo. Active nav item uses a 1px white border outline.
 
 ## Similar Brands

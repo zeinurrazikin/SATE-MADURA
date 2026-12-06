@@ -33,9 +33,11 @@ Food photos live in `assets/img/` as webp with lowercase hyphenated names.
   KOMPUTER, Tegaldlimo). Use it instead of a generic search query.
 - Lemon Zest `#f7ea48` fills only on the dark `#1d0b0d` canvas. On Warm Cream `#fcf9f0`
   surfaces, ordering actions are ghost links in Forest Ink `#103b15`.
-- Radii: cards `0px`, buttons/inputs `1px`, only the back-to-top button `40px`.
+- Radii: cards `0px`, buttons/inputs `1px`, only the floating WhatsApp button `40px`.
   No `box-shadow`, gradients, or glows anywhere.
-- Do not show prices. No cart, checkout, backend, or admin.
+- Prices are plain text on the menu cards (`Rp15.000`). No cart, checkout, backend, or admin.
+- Primary WhatsApp action is the header `CHAT WA` button. The hero CTA points to the menu, not
+  WhatsApp. Do not add per-card WhatsApp links back.
 - Indonesian copy. Keep it Indonesian.
 - Placeholder food images are acceptable while real photos are pending; keep the URLs easy
   to swap.
